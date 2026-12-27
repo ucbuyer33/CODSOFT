@@ -4,28 +4,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Shajafuddin Khan — Frontend Developer &amp; BSc IT Student</title>
+    <title>Shajafuddin Khan</title>
     <meta name="description"
-        content="Shajafuddin Fakhruddin Khan — BSc IT student in Mumbai building frontend web applications with HTML, CSS, JavaScript, and Python.">
+        content="Shajafuddin Khan — BSc IT student in Mumbai building small, responsive web tools with HTML, CSS, JavaScript, and Python.">
     <meta name="author" content="Shajafuddin Fakhruddin Khan">
-    <meta name="robots" content="index, follow">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#F9FAFB" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#14161A" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
 
-    <!-- Open Graph / Canonical (update to your custom domain once connected) -->
     <link rel="canonical" href="https://shajafkhan.dev/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://shajafkhan.dev/">
-    <meta property="og:title" content="Shajafuddin Khan — Frontend Developer">
+    <meta property="og:title" content="Shajafuddin Khan">
     <meta property="og:description"
-        content="BSc IT student in Mumbai building fast, accessible frontend web applications.">
-    <meta property="og:site_name" content="Shajafuddin Khan">
-
+        content="BSc IT student in Mumbai building small, responsive web tools and frontend interfaces.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="favicon.svg">
 
-    <!-- Zero-FOUC Theme Initialization -->
+    <!-- Zero-FOUC Theme Init -->
     <script>
         (function () {
             try {
@@ -41,515 +37,313 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Sans:wght@600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <a href="#main" class="skip-link">Skip to content</a>
 
-    <header class="site-header" id="siteHeader">
-        <div class="container header-inner">
-            <a href="#home" class="brand" aria-label="Shajafuddin Khan — Home">
-                <span class="brand-name">Shajafuddin</span>
-                <span class="brand-dot" aria-hidden="true"></span>
-            </a>
+    <div class="page">
+        <!-- IN-FLOW PERSONAL HEADER -->
+        <header class="top-bar">
+            <div class="identity">
+                <div class="avatar-frame">
+                    <img src="Assets/Profile.jpg" alt="Shajafuddin Khan" width="44" height="44" decoding="async"
+                        onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+                    <span class="avatar-fallback" hidden aria-hidden="true">SK</span>
+                </div>
+                <div class="identity-text">
+                    <h1 class="site-name">Shajafuddin Khan</h1>
+                    <p class="site-meta">
+                        <span>Mumbai</span>
+                        <span class="sep" aria-hidden="true">&middot;</span>
+                        <time id="mumbaiClock" class="clock" aria-label="Current time in Mumbai">--:-- IST</time>
+                    </p>
+                </div>
+            </div>
 
-            <nav class="site-nav" id="navbar" aria-label="Primary">
-                <ul>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#skills">Stack</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#resume">Background</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-
-            <div class="header-controls">
-                <button type="button" class="icon-btn cmd-trigger" id="cmdTrigger"
-                    aria-label="Open quick navigation (Ctrl+K)" title="Quick navigation (Ctrl+K)">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="11" cy="11" r="7"></circle>
-                        <path d="m20 20-3.5-3.5"></path>
+            <div class="top-controls">
+                <button type="button" class="tactile-btn" id="soundToggle" aria-label="Toggle subtle UI click sounds"
+                    aria-pressed="false" title="Toggle click sounds">
+                    <svg class="icon-sound-off" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M11 5 6 9H2v6h4l5 4V5Z"></path>
+                        <path d="m22 9-6 6M16 9l6 6"></path>
                     </svg>
-                    <kbd>⌘K</kbd>
+                    <svg class="icon-sound-on" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M11 5 6 9H2v6h4l5 4V5Z"></path>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
                 </button>
 
-                <button type="button" class="icon-btn theme-btn" id="themeToggle" aria-label="Switch color theme"
-                    aria-pressed="false">
-                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                <button type="button" class="tactile-btn" id="themeToggle" aria-label="Switch color theme"
+                    aria-pressed="false" title="Switch theme">
+                    <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="4"></circle>
                         <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
                     </svg>
-                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
                 </button>
-
-                <button type="button" class="icon-btn menu-btn" id="menuToggle" aria-label="Toggle navigation menu"
-                    aria-expanded="false" aria-controls="navbar">
-                    <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-                        <path d="M4 7h16M4 12h16M4 17h16"></path>
-                    </svg>
-                    <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-                        <path d="M18 6 6 18M6 6l12 12"></path>
-                    </svg>
-                </button>
             </div>
-        </div>
-    </header>
+        </header>
 
-    <main id="main-content">
-        <!-- HERO -->
-        <section id="home" class="hero">
-            <div class="container">
-                <p class="eyebrow">MUMBAI, INDIA &mdash; AVAILABLE FOR INTERNSHIPS</p>
-                <h1 class="hero-title">Shajafuddin Fakhruddin Khan</h1>
-                <p class="hero-lead">
-                    BSc IT student and frontend developer building fast, responsive web applications with HTML, CSS,
-                    JavaScript, and Python.
+        <main id="main">
+            <!-- INTRO -->
+            <section class="intro">
+                <p class="lead">
+                    I study Information Technology in Mumbai and build small,
+                    <em class="serif-accent">tactile</em> web tools with HTML, CSS, JavaScript, and Python.
+                </p>
+                <p>
+                    I care about interfaces that feel quick under your thumb, load without bloat, and work cleanly on
+                    both phones and keyboards. Outside coursework, I spend time tinkering with Android internals,
+                    writing small scripts, and figuring out why good UI feels good.
                 </p>
 
-                <div class="hero-actions">
-                    <a href="#projects" class="btn btn-primary">
-                        <span>View Projects</span>
-                        <svg class="optical-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
-                            aria-hidden="true">
-                            <path d="M5 12h14"></path>
-                            <path d="m13 6 6 6-6 6"></path>
-                        </svg>
+                <div class="inline-links">
+                    <a href="https://github.com/shajafkhan" target="_blank" rel="noopener noreferrer" class="u-link">
+                        GitHub
                     </a>
-                    <button type="button" class="btn btn-secondary" id="heroMessageBtn">Send a Message</button>
-                    <button type="button" class="btn btn-subtle copy-action" data-copy="khshajaf786@gmail.com">
-                        <svg class="copy-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
-                            aria-hidden="true">
-                            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                        </svg>
-                        <svg class="check-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                            aria-hidden="true">
-                            <path d="M20 6 9 17l-5-5"></path>
-                        </svg>
-                        <span class="copy-label">Copy Email</span>
+                    <a href="https://www.linkedin.com/in/Shajaf-khan-6babb6266/" target="_blank"
+                        rel="noopener noreferrer" class="u-link">
+                        LinkedIn
+                    </a>
+                    <a href="Assets/Resume.pdf" download class="u-link">
+                        Resume (PDF)
+                    </a>
+                    <button type="button" class="u-link copy-btn" data-copy="khshajaf786@gmail.com">
+                        <span class="copy-label">khshajaf786@gmail.com</span>
                     </button>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- ABOUT -->
-        <section id="about" class="section reveal">
-            <div class="container">
-                <div class="section-grid">
-                    <div class="section-meta">
-                        <span class="section-index">01</span>
-                        <h2 class="section-label">About</h2>
-                    </div>
-
-                    <div class="about-layout">
-                        <div class="prose">
-                            <p>
-                                I'm <strong>Shajafuddin Khan</strong>, a second-year BSc IT student in Mumbai focused on
-                                frontend engineering and practical web tooling.
-                            </p>
-                            <p>
-                                I build small, focused web apps from scratch—paying close attention to semantic HTML,
-                                responsive layout systems, keyboard accessibility, and clean JavaScript without
-                                unnecessary framework overhead.
-                            </p>
-                            <p>
-                                Outside coursework, I experiment with Android customization, write Python scripts for
-                                small automations, and refine UI micro-interactions.
-                            </p>
-                        </div>
-
-                        <figure class="portrait">
-                            <img src="Assets/Profile.jpg" alt="Portrait of Shajafuddin Fakhruddin Khan" width="280"
-                                height="340" loading="lazy" decoding="async"
-                                onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-                            <div class="portrait-fallback" hidden aria-hidden="true">SK</div>
-                            <figcaption>Shajafuddin Khan &middot; Mumbai</figcaption>
-                        </figure>
-                    </div>
+            <!-- INTERACTIVE WORKBENCH / PROJECTS -->
+            <section class="block" aria-labelledby="work-heading">
+                <div class="block-head">
+                    <h2 id="work-heading">Selected work</h2>
+                    <span class="hint">Interactive previews &middot; click to try</span>
                 </div>
-            </div>
-        </section>
 
-        <!-- SKILLS / STACK -->
-        <section id="skills" class="section reveal">
-            <div class="container">
-                <div class="section-grid">
-                    <div class="section-meta">
-                        <span class="section-index">02</span>
-                        <h2 class="section-label">Stack</h2>
-                    </div>
-
-                    <div class="section-body">
-                        <div class="stack-header">
-                            <p class="section-intro">Core languages and tools I use daily.</p>
-                            <div class="filter-group" role="tablist" aria-label="Filter stack by category">
-                                <button type="button" class="filter-tab active" data-filter="all" role="tab"
-                                    aria-selected="true">All</button>
-                                <button type="button" class="filter-tab" data-filter="frontend" role="tab"
-                                    aria-selected="false">Frontend</button>
-                                <button type="button" class="filter-tab" data-filter="languages" role="tab"
-                                    aria-selected="false">Languages</button>
-                                <button type="button" class="filter-tab" data-filter="tools" role="tab"
-                                    aria-selected="false">Tools</button>
+                <div class="playground-stack">
+                    <!-- Project 1: Birthday Card with real tactile confetti popper -->
+                    <article class="artifact">
+                        <div class="artifact-stage stage-card" id="confettiStage">
+                            <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
+                            <div class="mini-card">
+                                <span class="mini-card-kicker">?name=you</span>
+                                <p class="mini-card-title">Happy Birthday</p>
+                                <button type="button" class="stage-pill" id="popConfettiBtn">
+                                    Pop confetti
+                                </button>
                             </div>
                         </div>
+                        <div class="artifact-meta">
+                            <div class="artifact-title-row">
+                                <h3>
+                                    <a href="https://github.com/ShajafKhan/Responsive-Birthday-Card" target="_blank"
+                                        rel="noopener noreferrer" class="artifact-link">
+                                        Responsive Birthday Card
+                                        <svg class="ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                                            stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M7 17 17 7M7 7h10v10"></path>
+                                        </svg>
+                                    </a>
+                                </h3>
+                                <span class="artifact-stack">HTML &middot; CSS &middot; JS</span>
+                            </div>
+                            <p>
+                                Mobile-first greeting card that reads the recipient's name from the URL, switches
+                                themes, plays optional party audio, and launches confetti.
+                            </p>
+                        </div>
+                    </article>
 
-                        <ul class="stack-list" id="stackList">
-                            <li class="stack-row" data-category="frontend">
-                                <span class="stack-name">HTML5</span>
-                                <span class="stack-detail">Semantic markup, forms, WAI-ARIA accessibility</span>
-                                <span class="stack-cat">Frontend</span>
-                            </li>
-                            <li class="stack-row" data-category="frontend">
-                                <span class="stack-name">CSS3</span>
-                                <span class="stack-detail">Grid, Flexbox, custom properties, responsive typography</span>
-                                <span class="stack-cat">Frontend</span>
-                            </li>
-                            <li class="stack-row" data-category="frontend">
-                                <span class="stack-name">JavaScript</span>
-                                <span class="stack-detail">ES6+, DOM APIs, async fetch, URL &amp; storage state</span>
-                                <span class="stack-cat">Frontend</span>
-                            </li>
-                            <li class="stack-row" data-category="languages">
-                                <span class="stack-name">Python</span>
-                                <span class="stack-detail">Scripting, automation, data parsing</span>
-                                <span class="stack-cat">Languages</span>
-                            </li>
-                            <li class="stack-row" data-category="languages">
-                                <span class="stack-name">C &amp; C++</span>
-                                <span class="stack-detail">Data structures, OOP, core programming fundamentals</span>
-                                <span class="stack-cat">Languages</span>
-                            </li>
-                            <li class="stack-row" data-category="tools">
-                                <span class="stack-name">Git &amp; GitHub</span>
-                                <span class="stack-detail">Branching workflows, GitHub Pages, Actions</span>
-                                <span class="stack-cat">Tools</span>
-                            </li>
-                            <li class="stack-row" data-category="tools">
-                                <span class="stack-name">VS Code</span>
-                                <span class="stack-detail">Primary editor, debugging, DevTools profiling</span>
-                                <span class="stack-cat">Tools</span>
-                            </li>
-                        </ul>
-                    </div>
+                    <!-- Project 2: Countdown with live interactive ticker -->
+                    <article class="artifact">
+                        <div class="artifact-stage stage-countdown">
+                            <div class="mini-timer" aria-live="off">
+                                <div class="timer-digits" id="miniTimer">00:00:05</div>
+                                <div class="timer-controls">
+                                    <button type="button" class="stage-pill" id="timerResetBtn">Test 5s countdown</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="artifact-meta">
+                            <div class="artifact-title-row">
+                                <h3>
+                                    <a href="https://github.com/ShajafKhan/Countdown" target="_blank"
+                                        rel="noopener noreferrer" class="artifact-link">
+                                        Countdown Web App
+                                        <svg class="ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                                            stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M7 17 17 7M7 7h10v10"></path>
+                                        </svg>
+                                    </a>
+                                </h3>
+                                <span class="artifact-stack">JS &middot; URL API</span>
+                            </div>
+                            <p>
+                                Reads a name, target timestamp, and destination URL from query parameters. When the
+                                clock hits zero, it reveals the next-step button.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: URL Generator with live slug preview -->
+                    <article class="artifact">
+                        <div class="artifact-stage stage-url">
+                            <div class="mini-url-box">
+                                <label for="miniSlugInput" class="sr-only">Try a recipient name</label>
+                                <input type="text" id="miniSlugInput" value="Ayaan" maxlength="18"
+                                    placeholder="Type a name…" autocomplete="off">
+                                <code class="mini-url-output" id="miniUrlOutput">/card?name=Ayaan&amp;t=00:00</code>
+                            </div>
+                        </div>
+                        <div class="artifact-meta">
+                            <div class="artifact-title-row">
+                                <h3>
+                                    <a href="https://github.com/ShajafKhan/Url-Generator" target="_blank"
+                                        rel="noopener noreferrer" class="artifact-link">
+                                        URL Generator
+                                        <svg class="ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                                            stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M7 17 17 7M7 7h10v10"></path>
+                                        </svg>
+                                    </a>
+                                </h3>
+                                <span class="artifact-stack">TinyURL &middot; Validation</span>
+                            </div>
+                            <p>
+                                Companion builder for the countdown and card apps. Validates dates client-side,
+                                encodes query parameters, and shortens links via TinyURL.
+                            </p>
+                        </div>
+                    </article>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- PROJECTS -->
-        <section id="projects" class="section reveal">
-            <div class="container">
-                <div class="section-grid">
-                    <div class="section-meta">
-                        <span class="section-index">03</span>
-                        <h2 class="section-label">Projects</h2>
-                    </div>
-
-                    <div class="section-body">
-                        <p class="section-intro">Selected web applications built with vanilla HTML, CSS, and JavaScript.</p>
-
-                        <ol class="project-list">
-                            <li class="project-row">
-                                <span class="project-num">01</span>
-                                <div class="project-main">
-                                    <h3>
-                                        <a href="https://github.com/ShajafKhan/Responsive-Birthday-Card" target="_blank"
-                                            rel="noopener noreferrer" class="project-link">
-                                            Responsive Birthday Card
-                                            <svg class="optical-ext" width="15" height="15" viewBox="0 0 24 24"
-                                                fill="none" stroke="currentColor" stroke-width="1.75"
-                                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                <path d="M7 17 17 7"></path>
-                                                <path d="M7 7h10v10"></path>
-                                            </svg>
-                                        </a>
-                                    </h3>
-                                    <p>
-                                        Mobile-first interactive greeting card with URL-parameter name personalization,
-                                        theme switching, confetti physics, and optional audio playback.
-                                    </p>
-                                </div>
-                                <div class="project-tech">HTML &middot; CSS &middot; JavaScript</div>
-                            </li>
-
-                            <li class="project-row">
-                                <span class="project-num">02</span>
-                                <div class="project-main">
-                                    <h3>
-                                        <a href="https://github.com/ShajafKhan/Countdown" target="_blank"
-                                            rel="noopener noreferrer" class="project-link">
-                                            Countdown Web App
-                                            <svg class="optical-ext" width="15" height="15" viewBox="0 0 24 24"
-                                                fill="none" stroke="currentColor" stroke-width="1.75"
-                                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                <path d="M7 17 17 7"></path>
-                                                <path d="M7 7h10v10"></path>
-                                            </svg>
-                                        </a>
-                                    </h3>
-                                    <p>
-                                        Shareable countdown timer that reads recipient name, target timestamp, and
-                                        redirect destination from query parameters, unlocking a button at zero.
-                                    </p>
-                                </div>
-                                <div class="project-tech">JavaScript &middot; URL API &middot; CSS</div>
-                            </li>
-
-                            <li class="project-row">
-                                <span class="project-num">03</span>
-                                <div class="project-main">
-                                    <h3>
-                                        <a href="https://github.com/ShajafKhan/Url-Generator" target="_blank"
-                                            rel="noopener noreferrer" class="project-link">
-                                            URL Generator
-                                            <svg class="optical-ext" width="15" height="15" viewBox="0 0 24 24"
-                                                fill="none" stroke="currentColor" stroke-width="1.75"
-                                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                <path d="M7 17 17 7"></path>
-                                                <path d="M7 7h10v10"></path>
-                                            </svg>
-                                        </a>
-                                    </h3>
-                                    <p>
-                                        Companion link builder for the Countdown and Birthday Card apps with client-side
-                                        date validation, QR output, TinyURL shortening, and clipboard sharing.
-                                    </p>
-                                </div>
-                                <div class="project-tech">TinyURL API &middot; Validation &middot; JS</div>
-                            </li>
-                        </ol>
-                    </div>
+            <!-- NOW / CURRENTLY -->
+            <section class="block" aria-labelledby="now-heading">
+                <div class="block-head">
+                    <h2 id="now-heading">Now</h2>
+                    <span class="hint">Updated Dec 2026</span>
                 </div>
-            </div>
-        </section>
+                <p>
+                    Working through second-year BSc IT coursework in Mumbai, cleaning up my personal GitHub projects,
+                    and looking for a frontend or general software internship where I can ship real user-facing code.
+                </p>
+            </section>
 
-        <!-- BACKGROUND / RESUME (PROGRESSIVE DISCLOSURE) -->
-        <section id="resume" class="section reveal">
-            <div class="container">
-                <div class="section-grid">
-                    <div class="section-meta">
-                        <span class="section-index">04</span>
-                        <h2 class="section-label">Background</h2>
-                    </div>
+            <!-- BACKGROUND & TOOLS -->
+            <section class="block" aria-labelledby="exp-heading">
+                <div class="block-head">
+                    <h2 id="exp-heading">Background</h2>
+                </div>
 
-                    <div class="section-body">
-                        <div class="disclosure-list">
-                            <details class="disclosure-item" open>
-                                <summary>
-                                    <span>BSc in Information Technology</span>
-                                    <span class="disclosure-meta">Mumbai &middot; Ongoing</span>
-                                </summary>
-                                <p>
-                                    Coursework covering web technologies, Python, C/C++, data structures, and database
-                                    management systems.
-                                </p>
-                            </details>
+                <ul class="timeline">
+                    <li>
+                        <span class="tl-role">BSc in Information Technology</span>
+                        <span class="tl-where">SIES College, Mumbai</span>
+                        <span class="tl-time">Ongoing</span>
+                    </li>
+                    <li>
+                        <span class="tl-role">IT Coordinator &amp; Operations</span>
+                        <span class="tl-where">Tatkal Loan India</span>
+                        <span class="tl-time">8 mos</span>
+                    </li>
+                    <li>
+                        <span class="tl-role">Web Development Intern</span>
+                        <span class="tl-where">CodSoft</span>
+                        <span class="tl-time">Level 1</span>
+                    </li>
+                </ul>
 
-                            <details class="disclosure-item">
-                                <summary>
-                                    <span>Web Development Internship — CodSoft</span>
-                                    <span class="disclosure-meta">Level 1</span>
-                                </summary>
-                                <p>
-                                    Built responsive static and interactive web pages using HTML, CSS, and vanilla
-                                    JavaScript, deployed via GitHub Pages.
-                                </p>
-                            </details>
+                <p class="tools-line">
+                    <span class="tools-label">Tools I reach for:</span>
+                    HTML, CSS, JavaScript, Python, C, C++, Git, GitHub, VS Code.
+                </p>
+            </section>
 
-                            <details class="disclosure-item">
-                                <summary>
-                                    <span>IT Coordination &amp; Operations Experience</span>
-                                    <span class="disclosure-meta">8 Months</span>
-                                </summary>
-                                <p>
-                                    Handled day-to-day hardware and software troubleshooting across floor systems
-                                    alongside client communication responsibilities.
-                                </p>
-                            </details>
+            <!-- INLINE PROGRESSIVE-DISCLOSURE CONTACT -->
+            <section class="block" id="contact" aria-labelledby="contact-heading">
+                <div class="block-head">
+                    <h2 id="contact-heading">Say hello</h2>
+                </div>
+                <p>
+                    If you have an internship role, a project idea, or want to talk frontend craft, email
+                    <a href="mailto:khshajaf786@gmail.com" class="u-link">khshajaf786@gmail.com</a>
+                    or drop a quick note right here.
+                </p>
+
+                <details class="note-drawer" id="noteDrawer">
+                    <summary class="drawer-trigger">
+                        <span>Write a note directly</span>
+                        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6"></path>
+                        </svg>
+                    </summary>
+
+                    <div class="drawer-body">
+                        <div class="note-sent" id="noteSent" hidden>
+                            <p><strong>Sent.</strong> Thanks for writing — I'll reply as soon as I can.</p>
+                            <button type="button" class="u-link" id="sendAnotherBtn">Send another note</button>
                         </div>
 
-                        <div class="resume-bar">
-                            <p>Need a printable copy with full details?</p>
-                            <a href="Assets/Resume.pdf" download class="btn btn-secondary">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
-                                    aria-hidden="true">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                    <path d="m7 10 5 5 5-5"></path>
-                                    <path d="M12 15V3"></path>
-                                </svg>
-                                <span>Download Resume (PDF)</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CONTACT -->
-        <section id="contact" class="section reveal">
-            <div class="container">
-                <div class="section-grid">
-                    <div class="section-meta">
-                        <span class="section-index">05</span>
-                        <h2 class="section-label">Contact</h2>
-                    </div>
-
-                    <div class="section-body">
-                        <p class="section-intro">
-                            Email me directly or send a note below—I usually reply within a day.
-                        </p>
-
-                        <ul class="contact-list">
-                            <li class="contact-row">
-                                <span class="contact-key">Email</span>
-                                <div class="contact-val-group">
-                                    <a href="mailto:khshajaf786@gmail.com">khshajaf786@gmail.com</a>
-                                    <button type="button" class="text-action copy-action"
-                                        data-copy="khshajaf786@gmail.com">
-                                        <span class="copy-label">Copy</span>
-                                    </button>
+                        <form id="messageForm" action="https://formspree.io/f/mqadnvro" method="POST" novalidate>
+                            <fieldset id="formFieldset">
+                                <div class="field-row">
+                                    <div class="field">
+                                        <label for="Name">Your name</label>
+                                        <input type="text" id="Name" name="Name" autocomplete="name" required>
+                                        <span class="field-error" id="nameError" role="alert"></span>
+                                    </div>
+                                    <div class="field">
+                                        <label for="Contact">Email or phone</label>
+                                        <input type="text" id="Contact" name="Contact" autocomplete="email" required>
+                                        <span class="field-error" id="contactError" role="alert"></span>
+                                    </div>
                                 </div>
-                            </li>
-                            <li class="contact-row">
-                                <span class="contact-key">GitHub</span>
-                                <a href="https://github.com/shajafkhan" target="_blank"
-                                    rel="noopener noreferrer">github.com/shajafkhan</a>
-                            </li>
-                            <li class="contact-row">
-                                <span class="contact-key">LinkedIn</span>
-                                <a href="https://www.linkedin.com/in/Shajaf-khan-6babb6266/" target="_blank"
-                                    rel="noopener noreferrer">linkedin.com/in/shajafkhan</a>
-                            </li>
-                        </ul>
 
-                        <div class="contact-cta">
-                            <button type="button" class="btn btn-primary" id="sendMessageBtn">
-                                <span>Open Contact Form</span>
-                                <svg class="optical-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
-                                    stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M5 12h14"></path>
-                                    <path d="m13 6 6 6-6 6"></path>
-                                </svg>
-                            </button>
-                        </div>
+                                <div class="field">
+                                    <label for="Message">Note</label>
+                                    <textarea id="Message" name="Message" rows="4" required></textarea>
+                                    <span class="field-error" id="messageError" role="alert"></span>
+                                </div>
+
+                                <div class="form-alert" id="formAlert" role="alert" hidden></div>
+
+                                <button type="submit" class="send-btn" id="submitBtn">
+                                    <span class="btn-label">Send note</span>
+                                    <span class="btn-busy" aria-hidden="true">Sending…</span>
+                                </button>
+                            </fieldset>
+                        </form>
                     </div>
-                </div>
-            </div>
-        </section>
-    </main>
+                </details>
+            </section>
+        </main>
 
-    <footer class="site-footer">
-        <div class="container footer-inner">
-            <small>&copy; <span id="currentYear">2026</span> Shajafuddin Fakhruddin Khan</small>
-            <div class="footer-links">
-                <a href="#home">Back to top</a>
-                <a href="https://github.com/shajafkhan" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a href="https://www.linkedin.com/in/Shajaf-khan-6babb6266/" target="_blank"
-                    rel="noopener noreferrer">LinkedIn</a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- CONTACT MODAL -->
-    <div class="modal-backdrop" id="messageModal" role="dialog" aria-modal="true" aria-labelledby="messageModalTitle"
-        aria-hidden="true">
-        <div class="modal-panel">
-            <div class="modal-header">
-                <h2 id="messageModalTitle">Send a Message</h2>
-                <button type="button" class="icon-btn modal-close" aria-label="Close message dialog">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-                        <path d="M18 6 6 18M6 6l12 12"></path>
-                    </svg>
-                </button>
-            </div>
-
-            <div class="form-success" id="formSuccessState" hidden>
-                <div class="status-icon" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M20 6 9 17l-5-5"></path>
-                    </svg>
-                </div>
-                <h3>Message sent</h3>
-                <p>Thanks for writing. I'll get back to you soon.</p>
-                <button type="button" class="btn btn-secondary" id="resetFormBtn">Send another message</button>
-            </div>
-
-            <form id="messageForm" action="https://formspree.io/f/mqadnvro" method="POST" novalidate>
-                <fieldset id="formFieldset">
-                    <div class="field">
-                        <label for="Name">Name</label>
-                        <input type="text" id="Name" name="Name" autocomplete="name" required>
-                        <span class="field-error" id="nameError" role="alert"></span>
-                    </div>
-
-                    <div class="field">
-                        <label for="Contact">Email or phone</label>
-                        <input type="text" id="Contact" name="Contact" autocomplete="email" required>
-                        <span class="field-error" id="contactError" role="alert"></span>
-                    </div>
-
-                    <div class="field">
-                        <label for="Message">Message</label>
-                        <textarea id="Message" name="Message" rows="4" required></textarea>
-                        <span class="field-error" id="messageError" role="alert"></span>
-                    </div>
-
-                    <div class="form-alert" id="formAlert" role="alert" hidden></div>
-
-                    <button type="submit" class="btn btn-primary submit-btn" id="submitBtn">
-                        <span class="btn-text">Send Message</span>
-                        <span class="btn-loading" aria-hidden="true">Sending…</span>
-                    </button>
-                </fieldset>
-            </form>
-        </div>
+        <footer class="colophon">
+            <span>&copy; <span id="year">2026</span> Shajafuddin Fakhruddin Khan</span>
+            <span class="colophon-note">Plain HTML, CSS &amp; JS. No frameworks.</span>
+        </footer>
     </div>
 
-    <!-- ACCESSIBLE COMBOBOX COMMAND PALETTE -->
-    <div class="modal-backdrop cmd-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick navigation"
-        aria-hidden="true">
-        <div class="cmd-panel">
-            <div class="cmd-input-row">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="11" cy="11" r="7"></circle>
-                    <path d="m20 20-3.5-3.5"></path>
-                </svg>
-                <input type="text" id="cmdInput" role="combobox" aria-expanded="true" aria-controls="cmdList"
-                    aria-autocomplete="list" aria-activedescendant="" placeholder="Jump to section or run action…"
-                    autocomplete="off">
-                <kbd>ESC</kbd>
-            </div>
-
-            <ul class="cmd-list" id="cmdList" role="listbox" aria-label="Available commands"></ul>
-
-            <div class="cmd-empty" id="cmdEmpty" hidden>
-                <p>No commands match "<span id="cmdQueryEcho"></span>".</p>
-                <button type="button" class="text-action" id="cmdClearBtn">Clear filter</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- TOAST REGION -->
-    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
-
+    <div class="toast-slot" id="toastSlot" aria-live="polite" aria-atomic="true"></div>
     <script src="script.js"></script>
 </body>
 
