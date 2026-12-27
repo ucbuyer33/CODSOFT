@@ -3,26 +3,27 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shajafuddin Khan — Web Developer &amp; BSc IT Student</title>
-    <meta name="title" content="Shajafuddin Khan - Web Developer & BSc IT Student Portfolio">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Shajafuddin Khan — Frontend Developer &amp; BSc IT Student</title>
     <meta name="description"
-        content="Portfolio of Shajafuddin Khan, a passionate BSc IT student and web developer specializing in frontend development. Skilled in HTML, CSS, JavaScript, Python, and modern web technologies.">
-    <meta name="keywords"
-        content="Shajafuddin Khan, web developer, frontend developer, BSc IT student, HTML, CSS, JavaScript, Python, web development portfolio, Mumbai developer, India developer">
+        content="Shajafuddin Fakhruddin Khan — BSc IT student in Mumbai building frontend web applications with HTML, CSS, JavaScript, and Python.">
     <meta name="author" content="Shajafuddin Fakhruddin Khan">
     <meta name="robots" content="index, follow">
-    <meta name="language" content="English">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://shajafkhan.github.io/CODSOFT/Portfolio">
-    <meta property="og:title" content="Shajafuddin Khan - Web Developer Portfolio">
-    <meta property="og:description"
-        content="Passionate web developer creating amazing digital experiences with modern technologies. View my projects and get in touch.">
-    <meta property="og:site_name" content="Shajafuddin Khan Portfolio">
-    <link rel="canonical" href="https://shajafkhan.github.io/CODSOFT/Portfolio">
-    <meta name="theme-color" content="#2563EB">
     <meta name="color-scheme" content="light dark">
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="theme-color" content="#F9FAFB" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#14161A" media="(prefers-color-scheme: dark)">
+
+    <!-- Open Graph / Canonical (update to your custom domain once connected) -->
+    <link rel="canonical" href="https://shajafkhan.dev/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://shajafkhan.dev/">
+    <meta property="og:title" content="Shajafuddin Khan — Frontend Developer">
+    <meta property="og:description"
+        content="BSc IT student in Mumbai building fast, accessible frontend web applications.">
+    <meta property="og:site_name" content="Shajafuddin Khan">
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="favicon.svg">
 
     <!-- Zero-FOUC Theme Initialization -->
     <script>
@@ -31,7 +32,7 @@
                 const saved = localStorage.getItem("theme");
                 const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
                 document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
-            } catch (e) {
+            } catch {
                 document.documentElement.setAttribute("data-theme", "light");
             }
         })();
@@ -40,579 +41,423 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Sans:wght@600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-    <header id="siteHeader">
-        <div class="container header-content">
-            <div class="header-left">
-                <a href="#home" class="brand-link" aria-label="Shajafuddin Home">
-                    <span class="brand-mark" aria-hidden="true">SK</span>
-                    <span class="name">Shajafuddin</span>
-                </a>
-            </div>
-            <div class="header-right">
-                <nav id="navbar" aria-label="Primary Navigation">
-                    <ul>
-                        <li><a href="#home" class="active">Home</a></li>
-                        <li><a href="#about">About</a></li>
-                        <li><a href="#skills">Skills</a></li>
-                        <li><a href="#projects">Projects</a></li>
-                        <li><a href="#resume">Resume</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </nav>
+    <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
+            <a href="#home" class="brand" aria-label="Shajafuddin Khan — Home">
+                <span class="brand-name">Shajafuddin</span>
+                <span class="brand-dot" aria-hidden="true"></span>
+            </a>
 
-                <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="Open command palette (Ctrl+K)"
-                    title="Command Palette (Ctrl+K)">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        aria-hidden="true">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <nav class="site-nav" id="navbar" aria-label="Primary">
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Stack</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#resume">Background</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-controls">
+                <button type="button" class="icon-btn cmd-trigger" id="cmdTrigger"
+                    aria-label="Open quick navigation (Ctrl+K)" title="Quick navigation (Ctrl+K)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="m20 20-3.5-3.5"></path>
                     </svg>
                     <kbd>⌘K</kbd>
                 </button>
 
-                <div class="theme-toggle-wrapper">
-                    <label class="st-sunMoonThemeToggleBtn" aria-label="Toggle dark mode">
-                        <input type="checkbox" class="themeToggleInput" id="themeToggle">
-                        <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" stroke="none"
-                            class="themeToggle" aria-hidden="true">
-                            <mask id="moon-mask">
-                                <rect x="0" y="0" width="20" height="20" fill="white"></rect>
-                                <circle cx="11" cy="3" r="8" fill="black"></circle>
-                            </mask>
-                            <circle class="sunMoon" cx="10" cy="10" r="8" mask="url(#moon-mask)"></circle>
-                            <g>
-                                <circle class="sunRay sunRay1" cx="18" cy="10" r="1.5"></circle>
-                                <circle class="sunRay sunRay2" cx="14" cy="16.928" r="1.5"></circle>
-                                <circle class="sunRay sunRay3" cx="6" cy="16.928" r="1.5"></circle>
-                                <circle class="sunRay sunRay4" cx="2" cy="10" r="1.5"></circle>
-                                <circle class="sunRay sunRay5" cx="6" cy="3.072" r="1.5"></circle>
-                                <circle class="sunRay sunRay6" cx="14" cy="3.072" r="1.5"></circle>
-                            </g>
-                        </svg>
-                    </label>
-                    <div class="tip-tooltip" id="darkModeTip" role="status">
-                        <div class="tip-arrow"></div>
-                        <div class="tip-content">
-                            <span class="tip-text">Try Dark Mode</span>
-                            <button type="button" class="tip-close" aria-label="Close tip">&times;</button>
-                        </div>
-                    </div>
-                </div>
-
-                <label class="hamburger" aria-label="Toggle navigation menu">
-                    <input type="checkbox" id="menu-toggle">
-                    <svg viewBox="0 0 32 32" aria-hidden="true">
-                        <path class="line line-top-bottom"
-                            d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22">
-                        </path>
-                        <path class="line" d="M7 16 27 16"></path>
+                <button type="button" class="icon-btn theme-btn" id="themeToggle" aria-label="Switch color theme"
+                    aria-pressed="false">
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
                     </svg>
-                </label>
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <button type="button" class="icon-btn menu-btn" id="menuToggle" aria-label="Toggle navigation menu"
+                    aria-expanded="false" aria-controls="navbar">
+                    <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                        <path d="M4 7h16M4 12h16M4 17h16"></path>
+                    </svg>
+                    <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                        <path d="M18 6 6 18M6 6l12 12"></path>
+                    </svg>
+                </button>
             </div>
         </div>
     </header>
 
     <main id="main-content">
-        <!-- HERO SECTION -->
-        <section id="home" class="home">
-            <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
-            <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
-            <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
-
+        <!-- HERO -->
+        <section id="home" class="hero">
             <div class="container">
-                <div class="home-content">
-                    <div class="home-badge">
-                        <span class="badge-indicator"></span>
-                        <span>Available for Internships &amp; Collaborations</span>
-                    </div>
+                <p class="eyebrow">MUMBAI, INDIA &mdash; AVAILABLE FOR INTERNSHIPS</p>
+                <h1 class="hero-title">Shajafuddin Fakhruddin Khan</h1>
+                <p class="hero-lead">
+                    BSc IT student and frontend developer building fast, responsive web applications with HTML, CSS,
+                    JavaScript, and Python.
+                </p>
 
-                    <h1 class="home-title">
-                        Hi, I'm <span class="gradient-text">Shajafuddin</span>
-                    </h1>
-
-                    <p class="home-role" aria-live="polite">
-                        <span class="mono-prefix">&gt;_</span>
-                        <span id="typewriterText">Frontend Web Developer</span><span class="cursor" aria-hidden="true">|</span>
-                    </p>
-
-                    <p class="home-subtitle">
-                        A passionate BSc IT student crafting responsive, accessible, and fast web experiences with clean
-                        code and thoughtful UI engineering.
-                    </p>
-
-                    <div class="home-actions">
-                        <a href="#projects" class="btn btn-primary">
-                            <span>View My Work</span>
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" aria-hidden="true">
-                                <line x1="5" y1="12" x2="19" y2="12"></line>
-                                <polyline points="12 5 19 12 12 19"></polyline>
-                            </svg>
-                        </a>
-                        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
-                        <button type="button" class="btn btn-ghost" id="heroCopyEmail"
-                            data-copy="khshajaf786@gmail.com">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" aria-hidden="true">
-                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                            </svg>
-                            <span>Copy Email</span>
-                        </button>
-                    </div>
-
-                    <div class="hero-socials">
-                        <a href="https://github.com/shajafkhan" target="_blank" rel="noopener noreferrer"
-                            aria-label="GitHub Profile" class="social-pill">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path
-                                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-                            </svg>
-                            <span>GitHub</span>
-                        </a>
-                        <a href="https://www.linkedin.com/in/Shajaf-khan-6babb6266/" target="_blank"
-                            rel="noopener noreferrer" aria-label="LinkedIn Profile" class="social-pill">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path
-                                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-                            </svg>
-                            <span>LinkedIn</span>
-                        </a>
-                        <span class="social-hint">Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to navigate</span>
-                    </div>
-                </div>
-            </div>
-
-            <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
-                <span class="mouse"><span class="wheel"></span></span>
-            </a>
-        </section>
-
-        <!-- ABOUT SECTION -->
-        <section id="about" class="about fade-in">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-eyebrow">01 / INTRODUCTION</span>
-                    <h2 class="section-title">About Me</h2>
-                </div>
-
-                <div class="about-grid">
-                    <div class="about-text">
-                        <p>Hello! I'm <strong>Shajafuddin Fakhruddin Khan</strong>, a dedicated BSc IT student based in
-                            Mumbai with a strong passion for programming and modern web development.</p>
-                        <p>I continuously expand my skills across frontend interfaces and core programming languages
-                            through hands-on projects—focusing on clean architecture, responsive layouts, and practical
-                            problem-solving.</p>
-                        <p>When I'm not coding, I enjoy exploring new web technologies, experimenting with UI/UX
-                            micro-interactions, customizing systems, and contributing to open-source projects.</p>
-
-                        <div class="stats-row">
-                            <div class="stat-card">
-                                <span class="stat-value" data-count="9">0</span><span class="stat-plus">+</span>
-                                <span class="stat-label">Core Technologies</span>
-                            </div>
-                            <div class="stat-card">
-                                <span class="stat-value" data-count="100">0</span><span class="stat-plus">%</span>
-                                <span class="stat-label">Responsive Design</span>
-                            </div>
-                            <div class="stat-card">
-                                <span class="stat-value" data-count="3">0</span><span class="stat-plus">+</span>
-                                <span class="stat-label">Featured Web Apps</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="about-visual">
-                        <div class="profile-card tilt-card">
-                            <div class="profile-img">
-                                <img src="Assets/Profile.jpg" alt="Shajafuddin Fakhruddin Khan" loading="lazy"
-                                    onerror="this.parentElement.classList.add('img-fallback'); this.style.display='none';">
-                                <div class="profile-fallback" aria-hidden="true">SK</div>
-                            </div>
-                            <div class="profile-meta">
-                                <span class="status-dot"></span>
-                                <span>Mumbai, India &bull; BSc IT</span>
-                            </div>
-                        </div>
-
-                        <div class="code-card" aria-label="Developer profile summary">
-                            <div class="code-header">
-                                <span class="dot red"></span>
-                                <span class="dot yellow"></span>
-                                <span class="dot green"></span>
-                                <span class="code-filename">shajaf.json</span>
-                            </div>
-                            <pre class="code-body"><code>{
-  <span class="k">"name"</span>: <span class="s">"Shajafuddin Khan"</span>,
-  <span class="k">"role"</span>: <span class="s">"Frontend Developer"</span>,
-  <span class="k">"degree"</span>: <span class="s">"BSc IT"</span>,
-  <span class="k">"stack"</span>: [<span class="s">"HTML"</span>, <span class="s">"CSS"</span>, <span class="s">"JS"</span>, <span class="s">"Python"</span>],
-  <span class="k">"openToWork"</span>: <span class="b">true</span>
-}</code></pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SKILLS SECTION -->
-        <section class="skills fade-in" id="skills">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-eyebrow">02 / TECH STACK</span>
-                    <h2 class="section-title">Skills &amp; Technologies</h2>
-                    <p class="section-subtitle">Tools and languages I use to bring ideas from concept to production.</p>
-                </div>
-
-                <div class="filter-bar" role="tablist" aria-label="Filter skills by category">
-                    <button type="button" class="filter-btn active" data-filter="all" role="tab"
-                        aria-selected="true">All</button>
-                    <button type="button" class="filter-btn" data-filter="frontend" role="tab"
-                        aria-selected="false">Frontend</button>
-                    <button type="button" class="filter-btn" data-filter="languages" role="tab"
-                        aria-selected="false">Languages</button>
-                    <button type="button" class="filter-btn" data-filter="tools" role="tab"
-                        aria-selected="false">Tools</button>
-                </div>
-
-                <div class="skills-grid" id="skillsGrid">
-                    <div class="skill-card spotlight-card" data-category="frontend">
-                        <div class="skill-icon-wrap">
-                            <img src="Assets/Html.png" alt="HTML5" loading="lazy"
-                                onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'icon-fallback',textContent:'</>' }))">
-                        </div>
-                        <div class="skill-info">
-                            <p class="skill-name">HTML5</p>
-                            <span class="skill-meta">Semantic &amp; A11y</span>
-                        </div>
-                        <div class="skill-level" aria-label="Proficiency 95%">
-                            <div class="skill-bar" data-width="95%"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-card spotlight-card" data-category="frontend">
-                        <div class="skill-icon-wrap">
-                            <img src="Assets/Css.png" alt="CSS3" loading="lazy"
-                                onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'icon-fallback',textContent:'#' }))">
-                        </div>
-                        <div class="skill-info">
-                            <p class="skill-name">CSS3</p>
-                            <span class="skill-meta">Grid, Flex &amp; Motion</span>
-                        </div>
-                        <div class="skill-level" aria-label="Proficiency 90%">
-                            <div class="skill-bar" data-width="90%"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-card spotlight-card" data-category="frontend">
-                        <div class="skill-icon-wrap">
-                            <img src="Assets/Js.png" alt="JavaScript" loading="lazy"
-                                onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'icon-fallback',textContent:'JS' }))">
-                        </div>
-                        <div class="skill-info">
-                            <p class="skill-name">JavaScript</p>
-                            <span class="skill-meta">ES6+, DOM &amp; APIs</span>
-                        </div>
-                        <div class="skill-level" aria-label="Proficiency 85%">
-                            <div class="skill-bar" data-width="85%"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-card spotlight-card" data-category="languages">
-                        <div class="skill-icon-wrap">
-                            <img src="Assets/Python.png" alt="Python" loading="lazy"
-                                onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'icon-fallback',textContent:'Py' }))">
-                        </div>
-                        <div class="skill-info">
-                            <p class="skill-name">Python</p>
-                            <span class="skill-meta">Scripting &amp; Logic</span>
-                        </div>
-                        <div class="skill-level" aria-label="Proficiency 80%">
-                            <div class="skill-bar" data-width="80%"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-card spotlight-card" data-category="languages">
-                        <div class="skill-icon-wrap">
-                            <img src="Assets/C.png" alt="C Programming" loading="lazy"
-                                onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'icon-fallback',textContent:'C' }))">
-                        </div>
-                        <div class="skill-info">
-                            <p class="skill-name">C Programming</p>
-                            <span class="skill-meta">Core Fundamentals</span>
-                        </div>
-                        <div class="skill-level" aria-label="Proficiency 75%">
-                            <div class="skill-bar" data-width="75%"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-card spotlight-card" data-category="languages">
-                        <div class="skill-icon-wrap">
-                            <img src="Assets/Cpp.png" alt="C++ Programming" loading="lazy"
-                                onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'icon-fallback',textContent:'C++' }))">
-                        </div>
-                        <div class="skill-info">
-                            <p class="skill-name">C++</p>
-                            <span class="skill-meta">OOP &amp; DSA</span>
-                        </div>
-                        <div class="skill-level" aria-label="Proficiency 78%">
-                            <div class="skill-bar" data-width="78%"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-card spotlight-card" data-category="tools">
-                        <div class="skill-icon-wrap">
-                            <img src="Assets/Git.png" alt="Git" loading="lazy"
-                                onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'icon-fallback',textContent:'Git' }))">
-                        </div>
-                        <div class="skill-info">
-                            <p class="skill-name">Git</p>
-                            <span class="skill-meta">Version Control</span>
-                        </div>
-                        <div class="skill-level" aria-label="Proficiency 85%">
-                            <div class="skill-bar" data-width="85%"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-card spotlight-card" data-category="tools">
-                        <div class="skill-icon-wrap">
-                            <img src="Assets/Vs_code.png" alt="VS Code" loading="lazy"
-                                onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'icon-fallback',textContent:'VS' }))">
-                        </div>
-                        <div class="skill-info">
-                            <p class="skill-name">VS Code</p>
-                            <span class="skill-meta">Primary IDE</span>
-                        </div>
-                        <div class="skill-level" aria-label="Proficiency 92%">
-                            <div class="skill-bar" data-width="92%"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-card spotlight-card" data-category="tools">
-                        <div class="skill-icon-wrap">
-                            <img src="Assets/Github.png" alt="GitHub" loading="lazy"
-                                onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'icon-fallback',textContent:'GH' }))">
-                        </div>
-                        <div class="skill-info">
-                            <p class="skill-name">GitHub</p>
-                            <span class="skill-meta">Pages &amp; Workflows</span>
-                        </div>
-                        <div class="skill-level" aria-label="Proficiency 88%">
-                            <div class="skill-bar" data-width="88%"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- PROJECTS SECTION -->
-        <section id="projects" class="projects fade-in">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-eyebrow">03 / SELECTED WORK</span>
-                    <h2 class="section-title">Featured Projects</h2>
-                    <p class="section-subtitle">Interactive web applications built with vanilla HTML, CSS, and
-                        JavaScript—focused on UX polish and mobile responsiveness.</p>
-                </div>
-
-                <div class="projects-grid">
-                    <article class="project-card spotlight-card tilt-card">
-                        <div class="project-accent accent-1"></div>
-                        <div class="project-body">
-                            <div class="project-top">
-                                <span class="project-number">01</span>
-                                <div class="project-stack">
-                                    <span class="stack-pill">HTML</span>
-                                    <span class="stack-pill">CSS</span>
-                                    <span class="stack-pill">JS</span>
-                                </div>
-                            </div>
-                            <h3>Responsive Birthday Card</h3>
-                            <p>An interactive, mobile-first birthday card featuring animated confetti, floating balloons,
-                                theme switching, URL-based name personalization, and party audio effects.</p>
-                            <div class="project-footer">
-                                <a href="https://github.com/ShajafKhan/Responsive-Birthday-Card" target="_blank"
-                                    rel="noopener noreferrer" class="project-link"
-                                    aria-label="View Responsive Birthday Card on GitHub">
-                                    <span>View Source</span>
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2" aria-hidden="true">
-                                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                                        <polyline points="7 7 17 7 17 17"></polyline>
-                                    </svg>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="project-card spotlight-card tilt-card">
-                        <div class="project-accent accent-2"></div>
-                        <div class="project-body">
-                            <div class="project-top">
-                                <span class="project-number">02</span>
-                                <div class="project-stack">
-                                    <span class="stack-pill">JavaScript</span>
-                                    <span class="stack-pill">URL API</span>
-                                    <span class="stack-pill">CSS3</span>
-                                </div>
-                            </div>
-                            <h3>Countdown Web App</h3>
-                            <p>A dynamic event countdown timer that parses recipient name, target timestamp, and
-                                destination URL from query parameters—revealing a celebratory action button at zero.</p>
-                            <div class="project-footer">
-                                <a href="https://github.com/ShajafKhan/Countdown" target="_blank"
-                                    rel="noopener noreferrer" class="project-link"
-                                    aria-label="View Countdown Web App on GitHub">
-                                    <span>View Source</span>
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2" aria-hidden="true">
-                                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                                        <polyline points="7 7 17 7 17 17"></polyline>
-                                    </svg>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="project-card spotlight-card tilt-card">
-                        <div class="project-accent accent-3"></div>
-                        <div class="project-body">
-                            <div class="project-top">
-                                <span class="project-number">03</span>
-                                <div class="project-stack">
-                                    <span class="stack-pill">TinyURL API</span>
-                                    <span class="stack-pill">Validation</span>
-                                    <span class="stack-pill">UI/UX</span>
-                                </div>
-                            </div>
-                            <h3>URL Generator</h3>
-                            <p>A companion link builder for the Countdown and Birthday Card apps with real-time date
-                                validation, one-click TinyURL shortening, and seamless clipboard sharing.</p>
-                            <div class="project-footer">
-                                <a href="https://github.com/ShajafKhan/Url-Generator" target="_blank"
-                                    rel="noopener noreferrer" class="project-link"
-                                    aria-label="View URL Generator on GitHub">
-                                    <span>View Source</span>
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2" aria-hidden="true">
-                                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                                        <polyline points="7 7 17 7 17 17"></polyline>
-                                    </svg>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- RESUME SECTION -->
-        <section id="resume" class="resume fade-in">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-eyebrow">04 / CREDENTIALS</span>
-                    <h2 class="section-title">Resume &amp; Highlights</h2>
-                </div>
-
-                <div class="resume-content">
-                    <div class="resume-highlights">
-                        <div class="highlight-item spotlight-card">
-                            <span class="highlight-label">Education</span>
-                            <h3>BSc in Information Technology</h3>
-                            <p>Building strong foundations in software engineering, data structures, databases, and web
-                                architecture.</p>
-                        </div>
-                        <div class="highlight-item spotlight-card">
-                            <span class="highlight-label">Specialization</span>
-                            <h3>Frontend &amp; UI Engineering</h3>
-                            <p>Crafting fast, accessible, mobile-first interfaces using semantic HTML, modern CSS, and
-                                vanilla JS.</p>
-                        </div>
-                        <div class="highlight-item spotlight-card">
-                            <span class="highlight-label">Workflow</span>
-                            <h3>Git &amp; Open Source</h3>
-                            <p>Comfortable with version control, GitHub Pages deployments, and iterative component
-                                design.</p>
-                        </div>
-                    </div>
-
-                    <div class="resume-action">
-                        <p class="resume-description">Download my complete resume to learn more about my academic
-                            background, technical skills, and hands-on experience.</p>
-                        <a href="Assets/Resume.pdf" download class="resume-btn">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" aria-hidden="true">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                <polyline points="7 10 12 15 17 10"></polyline>
-                                <line x1="12" y1="15" x2="12" y2="3"></line>
-                            </svg>
-                            <span>Download Resume (PDF)</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CONTACT SECTION -->
-        <section id="contact" class="contact fade-in">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-eyebrow">05 / CONNECT</span>
-                    <h2 class="section-title">Get In Touch</h2>
-                    <p class="section-subtitle">Have a project, internship opportunity, or just want to say hello? My
-                        inbox is always open.</p>
-                </div>
-
-                <div class="contact-info">
-                    <div class="contact-item spotlight-card">
-                        <h3>Email</h3>
-                        <a href="mailto:khshajaf786@gmail.com">khshajaf786@gmail.com</a>
-                        <button type="button" class="copy-chip" data-copy="khshajaf786@gmail.com">
-                            Copy address
-                        </button>
-                    </div>
-                    <div class="contact-item spotlight-card">
-                        <h3>GitHub</h3>
-                        <a href="https://github.com/shajafkhan" target="_blank"
-                            rel="noopener noreferrer">github.com/shajafkhan</a>
-                        <p>Explore repositories &amp; code</p>
-                    </div>
-                    <div class="contact-item spotlight-card">
-                        <h3>LinkedIn</h3>
-                        <a href="https://www.linkedin.com/in/Shajaf-khan-6babb6266/" target="_blank"
-                            rel="noopener noreferrer">linkedin.com/in/shajafkhan</a>
-                        <p>Let's connect professionally</p>
-                    </div>
-                </div>
-
-                <div class="contact-actions">
-                    <button type="button" class="btn btn-primary send-message-btn" id="sendMessageBtn">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" aria-hidden="true">
-                            <line x1="22" y1="2" x2="11" y2="13"></line>
-                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-primary">
+                        <span>View Projects</span>
+                        <svg class="optical-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path d="M5 12h14"></path>
+                            <path d="m13 6 6 6-6 6"></path>
                         </svg>
-                        <span>Send a Direct Message</span>
+                    </a>
+                    <button type="button" class="btn btn-secondary" id="heroMessageBtn">Send a Message</button>
+                    <button type="button" class="btn btn-subtle copy-action" data-copy="khshajaf786@gmail.com">
+                        <svg class="copy-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        <svg class="check-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path d="M20 6 9 17l-5-5"></path>
+                        </svg>
+                        <span class="copy-label">Copy Email</span>
                     </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="section reveal">
+            <div class="container">
+                <div class="section-grid">
+                    <div class="section-meta">
+                        <span class="section-index">01</span>
+                        <h2 class="section-label">About</h2>
+                    </div>
+
+                    <div class="about-layout">
+                        <div class="prose">
+                            <p>
+                                I'm <strong>Shajafuddin Khan</strong>, a second-year BSc IT student in Mumbai focused on
+                                frontend engineering and practical web tooling.
+                            </p>
+                            <p>
+                                I build small, focused web apps from scratch—paying close attention to semantic HTML,
+                                responsive layout systems, keyboard accessibility, and clean JavaScript without
+                                unnecessary framework overhead.
+                            </p>
+                            <p>
+                                Outside coursework, I experiment with Android customization, write Python scripts for
+                                small automations, and refine UI micro-interactions.
+                            </p>
+                        </div>
+
+                        <figure class="portrait">
+                            <img src="Assets/Profile.jpg" alt="Portrait of Shajafuddin Fakhruddin Khan" width="280"
+                                height="340" loading="lazy" decoding="async"
+                                onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+                            <div class="portrait-fallback" hidden aria-hidden="true">SK</div>
+                            <figcaption>Shajafuddin Khan &middot; Mumbai</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS / STACK -->
+        <section id="skills" class="section reveal">
+            <div class="container">
+                <div class="section-grid">
+                    <div class="section-meta">
+                        <span class="section-index">02</span>
+                        <h2 class="section-label">Stack</h2>
+                    </div>
+
+                    <div class="section-body">
+                        <div class="stack-header">
+                            <p class="section-intro">Core languages and tools I use daily.</p>
+                            <div class="filter-group" role="tablist" aria-label="Filter stack by category">
+                                <button type="button" class="filter-tab active" data-filter="all" role="tab"
+                                    aria-selected="true">All</button>
+                                <button type="button" class="filter-tab" data-filter="frontend" role="tab"
+                                    aria-selected="false">Frontend</button>
+                                <button type="button" class="filter-tab" data-filter="languages" role="tab"
+                                    aria-selected="false">Languages</button>
+                                <button type="button" class="filter-tab" data-filter="tools" role="tab"
+                                    aria-selected="false">Tools</button>
+                            </div>
+                        </div>
+
+                        <ul class="stack-list" id="stackList">
+                            <li class="stack-row" data-category="frontend">
+                                <span class="stack-name">HTML5</span>
+                                <span class="stack-detail">Semantic markup, forms, WAI-ARIA accessibility</span>
+                                <span class="stack-cat">Frontend</span>
+                            </li>
+                            <li class="stack-row" data-category="frontend">
+                                <span class="stack-name">CSS3</span>
+                                <span class="stack-detail">Grid, Flexbox, custom properties, responsive typography</span>
+                                <span class="stack-cat">Frontend</span>
+                            </li>
+                            <li class="stack-row" data-category="frontend">
+                                <span class="stack-name">JavaScript</span>
+                                <span class="stack-detail">ES6+, DOM APIs, async fetch, URL &amp; storage state</span>
+                                <span class="stack-cat">Frontend</span>
+                            </li>
+                            <li class="stack-row" data-category="languages">
+                                <span class="stack-name">Python</span>
+                                <span class="stack-detail">Scripting, automation, data parsing</span>
+                                <span class="stack-cat">Languages</span>
+                            </li>
+                            <li class="stack-row" data-category="languages">
+                                <span class="stack-name">C &amp; C++</span>
+                                <span class="stack-detail">Data structures, OOP, core programming fundamentals</span>
+                                <span class="stack-cat">Languages</span>
+                            </li>
+                            <li class="stack-row" data-category="tools">
+                                <span class="stack-name">Git &amp; GitHub</span>
+                                <span class="stack-detail">Branching workflows, GitHub Pages, Actions</span>
+                                <span class="stack-cat">Tools</span>
+                            </li>
+                            <li class="stack-row" data-category="tools">
+                                <span class="stack-name">VS Code</span>
+                                <span class="stack-detail">Primary editor, debugging, DevTools profiling</span>
+                                <span class="stack-cat">Tools</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects" class="section reveal">
+            <div class="container">
+                <div class="section-grid">
+                    <div class="section-meta">
+                        <span class="section-index">03</span>
+                        <h2 class="section-label">Projects</h2>
+                    </div>
+
+                    <div class="section-body">
+                        <p class="section-intro">Selected web applications built with vanilla HTML, CSS, and JavaScript.</p>
+
+                        <ol class="project-list">
+                            <li class="project-row">
+                                <span class="project-num">01</span>
+                                <div class="project-main">
+                                    <h3>
+                                        <a href="https://github.com/ShajafKhan/Responsive-Birthday-Card" target="_blank"
+                                            rel="noopener noreferrer" class="project-link">
+                                            Responsive Birthday Card
+                                            <svg class="optical-ext" width="15" height="15" viewBox="0 0 24 24"
+                                                fill="none" stroke="currentColor" stroke-width="1.75"
+                                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M7 17 17 7"></path>
+                                                <path d="M7 7h10v10"></path>
+                                            </svg>
+                                        </a>
+                                    </h3>
+                                    <p>
+                                        Mobile-first interactive greeting card with URL-parameter name personalization,
+                                        theme switching, confetti physics, and optional audio playback.
+                                    </p>
+                                </div>
+                                <div class="project-tech">HTML &middot; CSS &middot; JavaScript</div>
+                            </li>
+
+                            <li class="project-row">
+                                <span class="project-num">02</span>
+                                <div class="project-main">
+                                    <h3>
+                                        <a href="https://github.com/ShajafKhan/Countdown" target="_blank"
+                                            rel="noopener noreferrer" class="project-link">
+                                            Countdown Web App
+                                            <svg class="optical-ext" width="15" height="15" viewBox="0 0 24 24"
+                                                fill="none" stroke="currentColor" stroke-width="1.75"
+                                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M7 17 17 7"></path>
+                                                <path d="M7 7h10v10"></path>
+                                            </svg>
+                                        </a>
+                                    </h3>
+                                    <p>
+                                        Shareable countdown timer that reads recipient name, target timestamp, and
+                                        redirect destination from query parameters, unlocking a button at zero.
+                                    </p>
+                                </div>
+                                <div class="project-tech">JavaScript &middot; URL API &middot; CSS</div>
+                            </li>
+
+                            <li class="project-row">
+                                <span class="project-num">03</span>
+                                <div class="project-main">
+                                    <h3>
+                                        <a href="https://github.com/ShajafKhan/Url-Generator" target="_blank"
+                                            rel="noopener noreferrer" class="project-link">
+                                            URL Generator
+                                            <svg class="optical-ext" width="15" height="15" viewBox="0 0 24 24"
+                                                fill="none" stroke="currentColor" stroke-width="1.75"
+                                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M7 17 17 7"></path>
+                                                <path d="M7 7h10v10"></path>
+                                            </svg>
+                                        </a>
+                                    </h3>
+                                    <p>
+                                        Companion link builder for the Countdown and Birthday Card apps with client-side
+                                        date validation, QR output, TinyURL shortening, and clipboard sharing.
+                                    </p>
+                                </div>
+                                <div class="project-tech">TinyURL API &middot; Validation &middot; JS</div>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BACKGROUND / RESUME (PROGRESSIVE DISCLOSURE) -->
+        <section id="resume" class="section reveal">
+            <div class="container">
+                <div class="section-grid">
+                    <div class="section-meta">
+                        <span class="section-index">04</span>
+                        <h2 class="section-label">Background</h2>
+                    </div>
+
+                    <div class="section-body">
+                        <div class="disclosure-list">
+                            <details class="disclosure-item" open>
+                                <summary>
+                                    <span>BSc in Information Technology</span>
+                                    <span class="disclosure-meta">Mumbai &middot; Ongoing</span>
+                                </summary>
+                                <p>
+                                    Coursework covering web technologies, Python, C/C++, data structures, and database
+                                    management systems.
+                                </p>
+                            </details>
+
+                            <details class="disclosure-item">
+                                <summary>
+                                    <span>Web Development Internship — CodSoft</span>
+                                    <span class="disclosure-meta">Level 1</span>
+                                </summary>
+                                <p>
+                                    Built responsive static and interactive web pages using HTML, CSS, and vanilla
+                                    JavaScript, deployed via GitHub Pages.
+                                </p>
+                            </details>
+
+                            <details class="disclosure-item">
+                                <summary>
+                                    <span>IT Coordination &amp; Operations Experience</span>
+                                    <span class="disclosure-meta">8 Months</span>
+                                </summary>
+                                <p>
+                                    Handled day-to-day hardware and software troubleshooting across floor systems
+                                    alongside client communication responsibilities.
+                                </p>
+                            </details>
+                        </div>
+
+                        <div class="resume-bar">
+                            <p>Need a printable copy with full details?</p>
+                            <a href="Assets/Resume.pdf" download class="btn btn-secondary">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <path d="m7 10 5 5 5-5"></path>
+                                    <path d="M12 15V3"></path>
+                                </svg>
+                                <span>Download Resume (PDF)</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="section reveal">
+            <div class="container">
+                <div class="section-grid">
+                    <div class="section-meta">
+                        <span class="section-index">05</span>
+                        <h2 class="section-label">Contact</h2>
+                    </div>
+
+                    <div class="section-body">
+                        <p class="section-intro">
+                            Email me directly or send a note below—I usually reply within a day.
+                        </p>
+
+                        <ul class="contact-list">
+                            <li class="contact-row">
+                                <span class="contact-key">Email</span>
+                                <div class="contact-val-group">
+                                    <a href="mailto:khshajaf786@gmail.com">khshajaf786@gmail.com</a>
+                                    <button type="button" class="text-action copy-action"
+                                        data-copy="khshajaf786@gmail.com">
+                                        <span class="copy-label">Copy</span>
+                                    </button>
+                                </div>
+                            </li>
+                            <li class="contact-row">
+                                <span class="contact-key">GitHub</span>
+                                <a href="https://github.com/shajafkhan" target="_blank"
+                                    rel="noopener noreferrer">github.com/shajafkhan</a>
+                            </li>
+                            <li class="contact-row">
+                                <span class="contact-key">LinkedIn</span>
+                                <a href="https://www.linkedin.com/in/Shajaf-khan-6babb6266/" target="_blank"
+                                    rel="noopener noreferrer">linkedin.com/in/shajafkhan</a>
+                            </li>
+                        </ul>
+
+                        <div class="contact-cta">
+                            <button type="button" class="btn btn-primary" id="sendMessageBtn">
+                                <span>Open Contact Form</span>
+                                <svg class="optical-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14"></path>
+                                    <path d="m13 6 6 6-6 6"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer>
+    <footer class="site-footer">
         <div class="container footer-inner">
-            <small>&copy; <span id="currentYear">2026</span> Shajafuddin Fakhruddin Khan. Crafted with precision.</small>
+            <small>&copy; <span id="currentYear">2026</span> Shajafuddin Fakhruddin Khan</small>
             <div class="footer-links">
-                <a href="#home">Top</a>
+                <a href="#home">Back to top</a>
                 <a href="https://github.com/shajafkhan" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="https://www.linkedin.com/in/Shajaf-khan-6babb6266/" target="_blank"
                     rel="noopener noreferrer">LinkedIn</a>
@@ -620,81 +465,90 @@
         </div>
     </footer>
 
-    <!-- MESSAGE MODAL -->
-    <div class="modal" id="messageModal" role="dialog" aria-modal="true" aria-labelledby="messageModalTitle"
+    <!-- CONTACT MODAL -->
+    <div class="modal-backdrop" id="messageModal" role="dialog" aria-modal="true" aria-labelledby="messageModalTitle"
         aria-hidden="true">
-        <div class="modal-content">
+        <div class="modal-panel">
             <div class="modal-header">
                 <h2 id="messageModalTitle">Send a Message</h2>
-                <button type="button" class="close-btn" aria-label="Close message modal">&times;</button>
+                <button type="button" class="icon-btn modal-close" aria-label="Close message dialog">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                        <path d="M18 6 6 18M6 6l12 12"></path>
+                    </svg>
+                </button>
             </div>
 
-            <div class="form-success-state" id="formSuccessState" hidden>
-                <div class="success-icon" aria-hidden="true">✓</div>
-                <h3>Message Sent!</h3>
-                <p>Thank you for reaching out. I'll get back to you as soon as possible.</p>
-                <button type="button" class="btn btn-primary" id="resetFormBtn">Send Another</button>
+            <div class="form-success" id="formSuccessState" hidden>
+                <div class="status-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 6 9 17l-5-5"></path>
+                    </svg>
+                </div>
+                <h3>Message sent</h3>
+                <p>Thanks for writing. I'll get back to you soon.</p>
+                <button type="button" class="btn btn-secondary" id="resetFormBtn">Send another message</button>
             </div>
 
-            <form id="messageForm" action="https://formspree.io/f/mqadnvro" method="POST" class="message-form"
-                novalidate>
-                <div class="form-group">
-                    <label for="Name">Name</label>
-                    <input type="text" id="Name" name="Name" placeholder="Your full name" autocomplete="name" required>
-                    <span class="error-message" id="nameError" role="alert"></span>
-                </div>
+            <form id="messageForm" action="https://formspree.io/f/mqadnvro" method="POST" novalidate>
+                <fieldset id="formFieldset">
+                    <div class="field">
+                        <label for="Name">Name</label>
+                        <input type="text" id="Name" name="Name" autocomplete="name" required>
+                        <span class="field-error" id="nameError" role="alert"></span>
+                    </div>
 
-                <div class="form-group">
-                    <label for="Contact">Email or Mobile</label>
-                    <input type="text" id="Contact" name="Contact" placeholder="you@example.com or +91 ..."
-                        autocomplete="email" required>
-                    <span class="error-message" id="contactError" role="alert"></span>
-                </div>
+                    <div class="field">
+                        <label for="Contact">Email or phone</label>
+                        <input type="text" id="Contact" name="Contact" autocomplete="email" required>
+                        <span class="field-error" id="contactError" role="alert"></span>
+                    </div>
 
-                <div class="form-group">
-                    <label for="Message">Message</label>
-                    <textarea id="Message" name="Message" rows="5" placeholder="Tell me about your project or idea..."
-                        required></textarea>
-                    <span class="error-message" id="messageError" role="alert"></span>
-                </div>
+                    <div class="field">
+                        <label for="Message">Message</label>
+                        <textarea id="Message" name="Message" rows="4" required></textarea>
+                        <span class="field-error" id="messageError" role="alert"></span>
+                    </div>
 
-                <button type="submit" class="btn btn-primary submit-btn">Send Message</button>
+                    <div class="form-alert" id="formAlert" role="alert" hidden></div>
+
+                    <button type="submit" class="btn btn-primary submit-btn" id="submitBtn">
+                        <span class="btn-text">Send Message</span>
+                        <span class="btn-loading" aria-hidden="true">Sending…</span>
+                    </button>
+                </fieldset>
             </form>
         </div>
     </div>
 
-    <!-- COMMAND PALETTE MODAL -->
-    <div class="modal cmd-modal" id="cmdModal" role="dialog" aria-modal="true" aria-label="Command Palette"
+    <!-- ACCESSIBLE COMBOBOX COMMAND PALETTE -->
+    <div class="modal-backdrop cmd-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick navigation"
         aria-hidden="true">
-        <div class="cmd-dialog">
-            <div class="cmd-input-wrap">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    aria-hidden="true">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        <div class="cmd-panel">
+            <div class="cmd-input-row">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m20 20-3.5-3.5"></path>
                 </svg>
-                <input type="text" id="cmdInput" placeholder="Type a command or jump to section..."
+                <input type="text" id="cmdInput" role="combobox" aria-expanded="true" aria-controls="cmdList"
+                    aria-autocomplete="list" aria-activedescendant="" placeholder="Jump to section or run action…"
                     autocomplete="off">
                 <kbd>ESC</kbd>
             </div>
-            <ul class="cmd-list" id="cmdList" role="listbox"></ul>
+
+            <ul class="cmd-list" id="cmdList" role="listbox" aria-label="Available commands"></ul>
+
+            <div class="cmd-empty" id="cmdEmpty" hidden>
+                <p>No commands match "<span id="cmdQueryEcho"></span>".</p>
+                <button type="button" class="text-action" id="cmdClearBtn">Clear filter</button>
+            </div>
         </div>
     </div>
 
-    <!-- BACK TO TOP BUTTON -->
-    <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
-        <svg class="progress-ring" width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
-            <circle class="progress-ring-bg" cx="23" cy="23" r="20"></circle>
-            <circle class="progress-ring-circle" id="backToTopRing" cx="23" cy="23" r="20"></circle>
-        </svg>
-        <svg class="arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2.5" aria-hidden="true">
-            <polyline points="18 15 12 9 6 15"></polyline>
-        </svg>
-    </button>
-
-    <!-- TOAST NOTIFICATIONS -->
-    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+    <!-- TOAST REGION -->
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
 
     <script src="script.js"></script>
 </body>
