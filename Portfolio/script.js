@@ -1,429 +1,303 @@
 document.addEventListener("DOMContentLoaded", () => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // Elements
-    const themeToggle = document.getElementById("themeToggle");
-    const menuToggle = document.getElementById("menuToggle");
-    const navbar = document.getElementById("navbar");
-    const toastRegion = document.getElementById("toastRegion");
-
-    // Modals & Form
-    const messageModal = document.getElementById("messageModal");
-    const messageForm = document.getElementById("messageForm");
-    const formFieldset = document.getElementById("formFieldset");
-    const formAlert = document.getElementById("formAlert");
-    const submitBtn = document.getElementById("submitBtn");
-    const formSuccessState = document.getElementById("formSuccessState");
-    const resetFormBtn = document.getElementById("resetFormBtn");
-
-    // Command Palette (Accessible Combobox)
-    const cmdModal = document.getElementById("cmdModal");
-    const cmdTrigger = document.getElementById("cmdTrigger");
-    const cmdInput = document.getElementById("cmdInput");
-    const cmdList = document.getElementById("cmdList");
-    const cmdEmpty = document.getElementById("cmdEmpty");
-    const cmdQueryEcho = document.getElementById("cmdQueryEcho");
-    const cmdClearBtn = document.getElementById("cmdClearBtn");
-
-    const yearEl = document.getElementById("currentYear");
+    const yearEl = document.getElementById("year");
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-    let lastFocusedElement = null;
+    // ---------------- OPTIONAL TACTILE CLICK SOUND (Web Audio) ----------------
+    let soundEnabled = false;
+    let audioCtx = null;
+    const soundToggle = document.getElementById("soundToggle");
 
-    // Helper: View Transition wrapper with graceful fallback
-    function withViewTransition(callback) {
-        if (!prefersReducedMotion && typeof document.startViewTransition === "function") {
-            document.startViewTransition(callback);
-        } else {
-            callback();
-        }
+    function playClick(freq = 520, duration = 0.025) {
+        if (!soundEnabled) return;
+        try {
+            audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        } catch { /* audio blocked */ }
     }
 
-    // ---------------- TOASTS ----------------
-    function showToast(message) {
-        if (!toastRegion) return;
-        const toast = document.createElement("div");
-        toast.className = "toast";
-        toast.textContent = message;
-        toastRegion.appendChild(toast);
+    soundToggle?.addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        soundToggle.setAttribute("aria-pressed", String(soundEnabled));
+        if (soundEnabled) playClick(640, 0.03);
+        showToast(soundEnabled ? "Click sounds on" : "Click sounds off");
+    });
 
-        setTimeout(() => {
-            toast.style.opacity = "0";
-            toast.style.transform = "translateY(4px)";
-            toast.style.transition = "opacity 180ms ease, transform 180ms ease";
-            setTimeout(() => toast.remove(), 180);
-        }, 2600);
+    // ---------------- LIVE MUMBAI CLOCK ----------------
+    const clockEl = document.getElementById("mumbaiClock");
+    function updateClock() {
+        if (!clockEl) return;
+        const now = new Date();
+        const formatted = new Intl.DateTimeFormat("en-IN", {
+            timeZone: "Asia/Kolkata",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true
+        }).format(now);
+        clockEl.textContent = `${formatted} IST`;
     }
+    updateClock();
+    setInterval(updateClock, 30000);
 
-    // ---------------- THEME ----------------
-    function syncThemeState() {
+    // ---------------- THEME TOGGLE ----------------
+    const themeToggle = document.getElementById("themeToggle");
+    function syncTheme() {
         const isDark = document.documentElement.getAttribute("data-theme") === "dark";
         themeToggle?.setAttribute("aria-pressed", String(isDark));
     }
+    syncTheme();
 
-    function toggleTheme() {
+    themeToggle?.addEventListener("click", () => {
+        playClick(460);
         const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        withViewTransition(() => {
+        const apply = () => {
             document.documentElement.setAttribute("data-theme", next);
-            syncThemeState();
-        });
-        try { localStorage.setItem("theme", next); } catch { /* ignore storage errors */ }
-    }
-
-    syncThemeState();
-    themeToggle?.addEventListener("click", toggleTheme);
-
-    // ---------------- MOBILE MENU ----------------
-    function setMenuOpen(open) {
-        if (!navbar || !menuToggle) return;
-        navbar.classList.toggle("open", open);
-        menuToggle.setAttribute("aria-expanded", String(open));
-    }
-
-    menuToggle?.addEventListener("click", () => {
-        const isOpen = navbar?.classList.contains("open");
-        setMenuOpen(!isOpen);
-    });
-
-    document.addEventListener("click", (e) => {
-        if (!navbar?.classList.contains("open")) return;
-        if (!navbar.contains(e.target) && !menuToggle?.contains(e.target)) {
-            setMenuOpen(false);
+            syncTheme();
+        };
+        if (!prefersReducedMotion && typeof document.startViewTransition === "function") {
+            document.startViewTransition(apply);
+        } else {
+            apply();
         }
+        try { localStorage.setItem("theme", next); } catch { /* ignore */ }
     });
 
-    // Smooth anchor navigation without hash clutter
-    document.addEventListener("click", (e) => {
-        const link = e.target.closest('a[href^="#"]');
-        if (!link) return;
-        const id = link.getAttribute("href").slice(1);
-        const target = document.getElementById(id);
-        if (!target) return;
-        e.preventDefault();
-        target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
-        setMenuOpen(false);
-    });
+    // ---------------- TOAST ----------------
+    const toastSlot = document.getElementById("toastSlot");
+    function showToast(msg) {
+        if (!toastSlot) return;
+        toastSlot.innerHTML = "";
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        toastSlot.appendChild(el);
+        setTimeout(() => el.remove(), 2200);
+    }
 
-    // ---------------- OBSERVERS (REVEAL & ACTIVE NAV) ----------------
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                revealObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
-
-    const navObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const id = entry.target.id;
-            document.querySelectorAll(".site-nav a").forEach((a) => {
-                a.classList.toggle("active", a.getAttribute("href") === `#${id}`);
-            });
-        });
-    }, { rootMargin: "-35% 0px -55% 0px" });
-
-    document.querySelectorAll("section[id]").forEach((sec) => navObserver.observe(sec));
-
-    // ---------------- STACK FILTERING ----------------
-    const filterTabs = document.querySelectorAll(".filter-tab");
-    const stackRows = document.querySelectorAll("#stackList .stack-row");
-
-    filterTabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-            const category = tab.dataset.filter;
-            withViewTransition(() => {
-                filterTabs.forEach((t) => {
-                    const active = t === tab;
-                    t.classList.toggle("active", active);
-                    t.setAttribute("aria-selected", String(active));
-                });
-                stackRows.forEach((row) => {
-                    row.hidden = category !== "all" && row.dataset.category !== category;
-                });
-            });
-        });
-    });
-
-    // ---------------- OPTIMISTIC COPY TO CLIPBOARD ----------------
-    document.querySelectorAll(".copy-action").forEach((btn) => {
-        let resetTimer = null;
-
+    // ---------------- OPTIMISTIC EMAIL COPY ----------------
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+        let timer = null;
         btn.addEventListener("click", async () => {
+            playClick(600);
             const value = btn.dataset.copy;
             const label = btn.querySelector(".copy-label");
-            const originalText = label ? label.dataset.orig || label.textContent : "";
-            if (label && !label.dataset.orig) label.dataset.orig = originalText;
+            const orig = label.dataset.orig || label.textContent;
+            label.dataset.orig = orig;
 
-            // Optimistic UI update
-            clearTimeout(resetTimer);
-            btn.classList.add("copied");
-            if (label) label.textContent = "Copied";
+            clearTimeout(timer);
+            label.textContent = "Copied to clipboard";
 
             try {
                 await navigator.clipboard.writeText(value);
-                showToast(`Copied ${value}`);
             } catch {
-                // Rollback if clipboard permission is blocked
-                btn.classList.remove("copied");
-                if (label) label.textContent = originalText;
-                showToast(`Copy blocked by browser. Email: ${value}`);
+                label.textContent = orig;
+                showToast(`Copy blocked — ${value}`);
                 return;
             }
 
-            resetTimer = setTimeout(() => {
-                btn.classList.remove("copied");
-                if (label) label.textContent = originalText;
-            }, 2000);
+            timer = setTimeout(() => { label.textContent = orig; }, 1800);
         });
     });
 
-    // ---------------- MODAL CONTROLLER ----------------
-    function openModal(modal, focusTarget) {
-        if (!modal) return;
-        lastFocusedElement = document.activeElement;
-        modal.classList.add("open");
-        modal.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
-        requestAnimationFrame(() => focusTarget?.focus());
+    // ---------------- PLAYGROUND 1: MINI CONFETTI POPPER ----------------
+    const confettiBtn = document.getElementById("popConfettiBtn");
+    const confettiCanvas = document.getElementById("confettiCanvas");
+
+    if (confettiBtn && confettiCanvas) {
+        const ctx = confettiCanvas.getContext("2d");
+        let pieces = [];
+        let animId = null;
+
+        function resizeCanvas() {
+            const rect = confettiCanvas.parentElement.getBoundingClientRect();
+            confettiCanvas.width = rect.width;
+            confettiCanvas.height = rect.height;
+        }
+        resizeCanvas();
+        window.addEventListener("resize", resizeCanvas, { passive: true });
+
+        function spawnConfetti() {
+            playClick(720, 0.035);
+            if (prefersReducedMotion) {
+                showToast("Confetti popped!");
+                return;
+            }
+            const colors = ["#B8522E", "#D97A54", "#3E7B67", "#C89B3C", "#5B6F99"];
+            const cx = confettiCanvas.width / 2;
+            const cy = confettiCanvas.height / 2;
+
+            for (let i = 0; i < 36; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 2.2 + Math.random() * 4.5;
+                pieces.push({
+                    x: cx,
+                    y: cy,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 2,
+                    size: 4 + Math.random() * 3,
+                    color: colors[i % colors.length],
+                    life: 1
+                });
+            }
+            if (!animId) loopConfetti();
+        }
+
+        function loopConfetti() {
+            ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            pieces = pieces.filter((p) => p.life > 0.02);
+            pieces.forEach((p) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.16;
+                p.vx *= 0.985;
+                p.life -= 0.022;
+                ctx.globalAlpha = Math.max(p.life, 0);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(p.x, p.y, p.size, p.size * 0.65);
+            });
+            ctx.globalAlpha = 1;
+            if (pieces.length > 0) {
+                animId = requestAnimationFrame(loopConfetti);
+            } else {
+                animId = null;
+            }
+        }
+
+        confettiBtn.addEventListener("click", spawnConfetti);
     }
 
-    function closeModal(modal) {
-        if (!modal || !modal.classList.contains("open")) return;
-        modal.classList.remove("open");
-        modal.setAttribute("aria-hidden", "true");
-        document.body.style.overflow = "";
-        lastFocusedElement?.focus();
-    }
+    // ---------------- PLAYGROUND 2: LIVE 5s COUNTDOWN ----------------
+    const miniTimer = document.getElementById("miniTimer");
+    const timerResetBtn = document.getElementById("timerResetBtn");
+    let countdownInterval = null;
 
-    // ---------------- CONTACT FORM ----------------
-    function setFieldError(inputId, errorId, message) {
+    timerResetBtn?.addEventListener("click", () => {
+        playClick(540);
+        clearInterval(countdownInterval);
+        let remaining = 5;
+        miniTimer.classList.remove("done");
+        miniTimer.textContent = "00:00:05";
+        timerResetBtn.textContent = "Counting…";
+
+        countdownInterval = setInterval(() => {
+            remaining -= 1;
+            if (remaining > 0) {
+                playClick(420, 0.015);
+                miniTimer.textContent = `00:00:0${remaining}`;
+            } else {
+                clearInterval(countdownInterval);
+                playClick(780, 0.04);
+                miniTimer.textContent = "00:00:00";
+                miniTimer.classList.add("done");
+                timerResetBtn.textContent = "Restart 5s";
+            }
+        }, 1000);
+    });
+
+    // ---------------- PLAYGROUND 3: LIVE URL SLUG BUILDER ----------------
+    const slugInput = document.getElementById("miniSlugInput");
+    const urlOutput = document.getElementById("miniUrlOutput");
+
+    slugInput?.addEventListener("input", () => {
+        const clean = encodeURIComponent(slugInput.value.trim() || "friend");
+        urlOutput.textContent = `/card?name=${clean}&t=00:00`;
+    });
+
+    // ---------------- INLINE CONTACT FORM ----------------
+    const form = document.getElementById("messageForm");
+    const fieldset = document.getElementById("formFieldset");
+    const formAlert = document.getElementById("formAlert");
+    const submitBtn = document.getElementById("submitBtn");
+    const noteSent = document.getElementById("noteSent");
+    const sendAnotherBtn = document.getElementById("sendAnotherBtn");
+
+    function setErr(inputId, errId, msg) {
         const input = document.getElementById(inputId);
-        const err = document.getElementById(errorId);
-        if (err) err.textContent = message;
-        if (input) input.classList.toggle("error", Boolean(message));
+        const err = document.getElementById(errId);
+        if (err) err.textContent = msg;
+        if (input) input.classList.toggle("error", Boolean(msg));
     }
 
-    function validateField(input) {
-        const val = input.value.trim();
+    function validate(input) {
+        const v = input.value.trim();
         const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         const phoneRe = /^[+]?[\d\s\-()]{10,20}$/;
 
         if (input.id === "Name") {
-            const ok = val.length >= 2;
-            setFieldError("Name", "nameError", ok ? "" : "Please enter at least 2 characters.");
+            const ok = v.length >= 2;
+            setErr("Name", "nameError", ok ? "" : "Enter at least 2 characters.");
             return ok;
         }
         if (input.id === "Contact") {
-            const ok = emailRe.test(val) || phoneRe.test(val.replace(/[\s\-()]/g, ""));
-            setFieldError("Contact", "contactError", ok ? "" : "Enter a valid email address or phone number.");
+            const ok = emailRe.test(v) || phoneRe.test(v.replace(/[\s\-()]/g, ""));
+            setErr("Contact", "contactError", ok ? "" : "Enter a valid email or phone.");
             return ok;
         }
         if (input.id === "Message") {
-            const ok = val.length >= 10;
-            setFieldError("Message", "messageError", ok ? "" : "Please write at least 10 characters.");
+            const ok = v.length >= 10;
+            setErr("Message", "messageError", ok ? "" : "Write at least 10 characters.");
             return ok;
         }
         return true;
     }
 
-    function resetContactForm() {
-        if (!messageForm) return;
-        messageForm.reset();
-        messageForm.hidden = false;
-        if (formSuccessState) formSuccessState.hidden = true;
-        if (formAlert) {
-            formAlert.hidden = true;
-            formAlert.textContent = "";
-        }
-        if (formFieldset) formFieldset.disabled = false;
-        submitBtn?.classList.remove("loading");
-        ["Name", "Contact", "Message"].forEach((id) => {
-            setFieldError(id, `${id.toLowerCase()}Error`, "");
-        });
-    }
-
-    ["sendMessageBtn", "heroMessageBtn"].forEach((id) => {
-        document.getElementById(id)?.addEventListener("click", () => {
-            resetContactForm();
-            openModal(messageModal, document.getElementById("Name"));
-        });
+    form?.querySelectorAll("input, textarea").forEach((el) => {
+        el.addEventListener("blur", () => { if (el.value.trim()) validate(el); });
     });
 
-    messageModal?.querySelector(".modal-close")?.addEventListener("click", () => closeModal(messageModal));
-    messageModal?.addEventListener("click", (e) => {
-        if (e.target === messageModal) closeModal(messageModal);
-    });
-    resetFormBtn?.addEventListener("click", () => {
-        resetContactForm();
+    sendAnotherBtn?.addEventListener("click", () => {
+        form.reset();
+        form.hidden = false;
+        noteSent.hidden = true;
         document.getElementById("Name")?.focus();
     });
 
-    messageForm?.querySelectorAll("input, textarea").forEach((field) => {
-        field.addEventListener("blur", () => {
-            if (field.value.trim()) validateField(field);
-        });
-    });
-
-    messageForm?.addEventListener("submit", async (e) => {
+    form?.addEventListener("submit", async (e) => {
         e.preventDefault();
         if (formAlert) formAlert.hidden = true;
 
-        const fields = [...messageForm.querySelectorAll("input, textarea")];
-        const allValid = fields.map(validateField).every(Boolean);
-        if (!allValid) {
+        const fields = [...form.querySelectorAll("input, textarea")];
+        if (!fields.map(validate).every(Boolean)) {
             fields.find((f) => f.classList.contains("error"))?.focus();
             return;
         }
 
-        if (formFieldset) formFieldset.disabled = true;
-        submitBtn?.classList.add("loading");
+        fieldset.disabled = true;
+        submitBtn.classList.add("loading");
 
         try {
-            const response = await fetch(messageForm.action, {
+            const res = await fetch(form.action, {
                 method: "POST",
-                body: new FormData(messageForm),
+                body: new FormData(form),
                 headers: { Accept: "application/json" }
             });
-
-            if (response.ok) {
-                messageForm.hidden = true;
-                if (formSuccessState) formSuccessState.hidden = false;
-                resetFormBtn?.focus();
+            if (res.ok) {
+                playClick(700, 0.04);
+                form.hidden = true;
+                noteSent.hidden = false;
             } else {
-                const data = await response.json().catch(() => ({}));
-                const detail = data?.errors?.[0]?.message;
-                if (formAlert) {
-                    formAlert.textContent = detail
-                        ? `Could not send: ${detail}`
-                        : "The form service rejected this request. Please retry or email khshajaf786@gmail.com directly.";
-                    formAlert.hidden = false;
-                }
-            }
-        } catch {
-            if (formAlert) {
-                formAlert.textContent =
-                    "Couldn't reach the form service right now. Check your connection or email khshajaf786@gmail.com directly.";
+                const data = await res.json().catch(() => ({}));
+                formAlert.textContent = data?.errors?.[0]?.message
+                    ? `Could not send: ${data.errors[0].message}`
+                    : "The form service rejected this request. Email khshajaf786@gmail.com directly instead.";
                 formAlert.hidden = false;
             }
+        } catch {
+            formAlert.textContent = "Couldn't reach the form service. Check your connection or email khshajaf786@gmail.com directly.";
+            formAlert.hidden = false;
         } finally {
-            if (formFieldset) formFieldset.disabled = false;
-            submitBtn?.classList.remove("loading");
-        }
-    });
-
-    // ---------------- ACCESSIBLE COMBOBOX COMMAND PALETTE ----------------
-    const commands = [
-        { id: "cmd-about", label: "Jump to About", hint: "01", run: () => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" }) },
-        { id: "cmd-stack", label: "Jump to Stack", hint: "02", run: () => document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" }) },
-        { id: "cmd-projects", label: "Jump to Projects", hint: "03", run: () => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" }) },
-        { id: "cmd-resume", label: "Jump to Background & Resume", hint: "04", run: () => document.getElementById("resume")?.scrollIntoView({ behavior: "smooth" }) },
-        { id: "cmd-contact", label: "Jump to Contact", hint: "05", run: () => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }) },
-        { id: "cmd-theme", label: "Toggle Light / Dark Theme", hint: "Theme", run: toggleTheme },
-        { id: "cmd-msg", label: "Open Contact Form", hint: "Action", run: () => { resetContactForm(); openModal(messageModal, document.getElementById("Name")); } },
-        { id: "cmd-copy", label: "Copy Email Address", hint: "khshajaf786@gmail.com", run: () => navigator.clipboard.writeText("khshajaf786@gmail.com").then(() => showToast("Copied khshajaf786@gmail.com")) },
-        { id: "cmd-pdf", label: "Download Resume (PDF)", hint: "PDF", run: () => document.querySelector('a[href="Assets/Resume.pdf"]')?.click() },
-        { id: "cmd-gh", label: "Open GitHub Profile", hint: "External", run: () => window.open("https://github.com/shajafkhan", "_blank", "noopener") }
-    ];
-
-    let filteredCommands = [...commands];
-    let activeIndex = 0;
-
-    function renderCommands() {
-        if (!cmdList || !cmdInput) return;
-        cmdList.innerHTML = "";
-
-        if (filteredCommands.length === 0) {
-            cmdList.hidden = true;
-            if (cmdEmpty) cmdEmpty.hidden = false;
-            if (cmdQueryEcho) cmdQueryEcho.textContent = cmdInput.value.trim();
-            cmdInput.setAttribute("aria-activedescendant", "");
-            return;
-        }
-
-        cmdList.hidden = false;
-        if (cmdEmpty) cmdEmpty.hidden = true;
-
-        filteredCommands.forEach((cmd, idx) => {
-            const li = document.createElement("li");
-            li.id = cmd.id;
-            li.className = "cmd-option";
-            li.setAttribute("role", "option");
-            li.setAttribute("aria-selected", String(idx === activeIndex));
-            li.innerHTML = `<span>${cmd.label}</span><span class="cmd-hint">${cmd.hint}</span>`;
-            li.addEventListener("click", () => executeCommand(cmd));
-            cmdList.appendChild(li);
-        });
-
-        cmdInput.setAttribute("aria-activedescendant", filteredCommands[activeIndex].id);
-    }
-
-    function executeCommand(cmd) {
-        closeModal(cmdModal);
-        cmd.run();
-    }
-
-    function openCommandPalette() {
-        if (!cmdInput) return;
-        cmdInput.value = "";
-        filteredCommands = [...commands];
-        activeIndex = 0;
-        renderCommands();
-        openModal(cmdModal, cmdInput);
-    }
-
-    cmdTrigger?.addEventListener("click", openCommandPalette);
-    cmdModal?.addEventListener("click", (e) => {
-        if (e.target === cmdModal) closeModal(cmdModal);
-    });
-
-    cmdClearBtn?.addEventListener("click", () => {
-        if (!cmdInput) return;
-        cmdInput.value = "";
-        filteredCommands = [...commands];
-        activeIndex = 0;
-        renderCommands();
-        cmdInput.focus();
-    });
-
-    cmdInput?.addEventListener("input", () => {
-        const q = cmdInput.value.toLowerCase().trim();
-        filteredCommands = commands.filter(
-            (c) => c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q)
-        );
-        activeIndex = 0;
-        renderCommands();
-    });
-
-    cmdInput?.addEventListener("keydown", (e) => {
-        if (!filteredCommands.length) return;
-        if (e.key === "ArrowDown") {
-            e.preventDefault();
-            activeIndex = (activeIndex + 1) % filteredCommands.length;
-            renderCommands();
-        } else if (e.key === "ArrowUp") {
-            e.preventDefault();
-            activeIndex = (activeIndex - 1 + filteredCommands.length) % filteredCommands.length;
-            renderCommands();
-        } else if (e.key === "Enter") {
-            e.preventDefault();
-            executeCommand(filteredCommands[activeIndex]);
-        }
-    });
-
-    // Global keyboard shortcuts
-    document.addEventListener("keydown", (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-            e.preventDefault();
-            if (cmdModal?.classList.contains("open")) closeModal(cmdModal);
-            else openCommandPalette();
-        } else if (e.key === "Escape") {
-            closeModal(cmdModal);
-            closeModal(messageModal);
-            setMenuOpen(false);
+            fieldset.disabled = false;
+            submitBtn.classList.remove("loading");
         }
     });
 });
